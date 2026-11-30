@@ -6,6 +6,9 @@ BG, BLUE, GREEN, YELLOW, RED, ORANGE, VIOLET, TEXT, MUTED = (
     "#141a24", "#58c4dd", "#83c167", "#ffff00", "#fc6255", "#ff8c1a", "#c78bff", "#dfe7f1", "#9aa4b2")
 CELL = '#9aa4b2" fill-opacity="0.16'  # полупрозрачная заливка, читается в обеих темах
 
+SUB = "₀₁₂₃₄₅₆₇₈₉ₓᵢ₋"
+SUB_PLAIN = str.maketrans(SUB, "0123456789xi−")
+
 
 class S:
     def __init__(self, w, h, label):
@@ -33,9 +36,9 @@ class S:
 
     def text(self, x, y, s, c=TEXT, size=17, anchor="middle", it=False):
         st = ' font-style="italic"' if it else ""
-        # "x_end" -> x с нижним индексом
-        s = re.sub(r"_([0-9]+|[A-Za-zА-Яа-я]+)",
-                   lambda m: f'<tspan dy="4" font-size="72%">{m.group(1)}</tspan><tspan dy="-4">\u200b</tspan>', s)
+        # "x_end" и юникодные индексы (их нет в части шрифтов телефонов) -> нижний индекс через tspan
+        s = re.sub(f"_([0-9]+|[A-Za-zА-Яа-я]+)|([{SUB}]+)",
+                   lambda m: f'<tspan dy="4" font-size="72%">{m[1] or m[2].translate(SUB_PLAIN)}</tspan><tspan dy="-4">\u200b</tspan>', s)
         return self.raw(f'<text x="{x:.1f}" y="{y:.1f}" fill="{c}" font-size="{size}" text-anchor="{anchor}"{st}>{s}</text>')
 
     def rect(self, x, y, w, h, c=BLUE, fill=CELL, r=4):
@@ -96,7 +99,8 @@ class S:
         return self.text(x0 - 10, y0 - h + 6, yl, MUTED, 16, "end", True)
 
     def svg(self):
-        return (f'<svg viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.label}" xmlns="http://www.w3.org/2000/svg" '
+        fit = ' class="fit"' if self.w <= 440 else ""  # узкий чертёж на телефоне помещается целиком
+        return (f'<svg{fit} viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.label}" xmlns="http://www.w3.org/2000/svg" '
                 f'font-family="-apple-system,Segoe UI,Roboto,sans-serif"><rect width="{self.w}" height="{self.h}" rx="12" fill="{BG}"/>'
                 + "".join(self.o) + "</svg>")
 
@@ -142,7 +146,7 @@ def vec_proj():
 
 @fig
 def vec_forces():
-    s = S(520, 300, "Resultant of forces of 6 and 8 newtons")
+    s = S(342, 300, "Resultant of forces of 6 and 8 newtons")
     ox, oy, k = 120, 260, 27
     s.arrow(ox, oy, ox + 6 * k, oy, BLUE).arrow(ox, oy, ox, oy - 8 * k, GREEN).arrow(ox, oy, ox + 6 * k, oy - 8 * k, YELLOW)
     s.line(ox + 6 * k, oy, ox + 6 * k, oy - 8 * k, MUTED, 1.6, "6 6").line(ox, oy - 8 * k, ox + 6 * k, oy - 8 * k, MUTED, 1.6, "6 6")
