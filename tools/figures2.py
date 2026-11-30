@@ -1,7 +1,7 @@
 """Чертежи к задачам и примерам из тетради (дополнение к figures.py)."""
 import math
 
-from figures import BLUE, CELL, GREEN, MUTED, ORANGE, RED, TEXT, VIOLET, YELLOW, F, S, fig
+from figures import BG, BLUE, CELL, GREEN, MUTED, ORANGE, RED, TEXT, VIOLET, YELLOW, F, S, fig
 
 
 def box(s, cx, y, label, c=BLUE, w=46, h=36):
@@ -1045,4 +1045,203 @@ def mom_triangle():
     s.line(148, 60, 372, 60, MUTED, 1.5, "7 6").dot(260, 60, ORANGE, 8).text(260, 40, "2m", ORANGE)
     s.line(260, 60, 390, 230, GREEN, 2, "7 6").dot(303.3, 116.7, YELLOW, 8).text(240, 135, "centre of mass", YELLOW, 17)
     s.text(160, 200, "splits the segment 1 : 2", MUTED, 15)
+    return s.svg()
+
+
+# ---------- задачи к теме 10 (узкие чертежи: на телефоне помещаются целиком) ----------
+def cart(s, x, y, w, label, c):
+    """Тележка: низ колёс на высоте y."""
+    s.rect(x, y - 58, w, 42, c).text(x + w / 2, y - 31, label, c, 17)
+    return s.circle(x + 15, y - 8, 8, c).circle(x + w - 15, y - 8, 8, c)
+
+
+def panel(s, y, title):
+    return s.text(14, y, title, MUTED, 16, "start")
+
+
+@fig
+def mom_p_carts():
+    s = S(400, 270, "Two carts at rest push apart: 2 kilograms to the left, 3 kilograms to the right")
+    panel(s, 26, "before: at rest").ground(20, 380, 105)
+    cart(s, 120, 105, 72, "2 kg", BLUE)
+    cart(s, 196, 105, 96, "3 kg", GREEN)
+    panel(s, 140, "after").ground(20, 380, 245)
+    cart(s, 70, 245, 72, "2 kg", BLUE)
+    cart(s, 235, 245, 96, "3 kg", GREEN)
+    s.arrow(106, 170, 36, 170, BLUE).text(125, 175, "3 m/s", BLUE, 16, "start")
+    s.arrow(283, 170, 343, 170, GREEN).text(270, 175, "u = ?", GREEN, 16, "end")
+    return s.svg()
+
+
+@fig
+def mom_p_stick():
+    s = S(400, 270, "A 3 kilogram cart moving at 4 metres per second hits a 1 kilogram cart at rest and sticks to it")
+    panel(s, 26, "before").ground(20, 380, 115)
+    cart(s, 45, 115, 96, "3 kg", BLUE)
+    cart(s, 260, 115, 64, "1 kg", GREEN)
+    s.arrow(65, 42, 150, 42, BLUE).text(162, 48, "4 m/s", BLUE, 16, "start").text(292, 45, "at rest", GREEN, 16)
+    panel(s, 150, "after: together").ground(20, 380, 245)
+    cart(s, 140, 245, 96, "3 kg", BLUE)
+    cart(s, 238, 245, 64, "1 kg", GREEN)
+    s.arrow(190, 170, 275, 170, YELLOW).text(287, 176, "u = ?", YELLOW, 16, "start")
+    return s.svg()
+
+
+@fig
+def mom_p_head_on():
+    s = S(400, 270, "Carts of 2 and 4 kilograms move towards each other at 3 metres per second and stick together")
+    panel(s, 26, "before").ground(20, 380, 115)
+    cart(s, 45, 115, 72, "2 kg", BLUE)
+    cart(s, 250, 115, 104, "4 kg", GREEN)
+    s.arrow(55, 42, 125, 42, BLUE).text(135, 48, "3", BLUE, 16, "start")
+    s.arrow(345, 42, 275, 42, GREEN).text(265, 48, "3 m/s", GREEN, 16, "end")
+    panel(s, 150, "after").ground(20, 380, 245)
+    cart(s, 110, 245, 72, "2 kg", BLUE)
+    cart(s, 184, 245, 104, "4 kg", GREEN)
+    s.arrow(225, 170, 165, 170, YELLOW).text(237, 176, "u = ?", YELLOW, 16, "start")
+    s.arrow(250, 262, 370, 262, MUTED, 2).text(386, 266, "x", MUTED, 16, "middle", True)
+    return s.svg()
+
+
+@fig
+def mom_p_angle():
+    s = S(400, 300, "Momentum diagram: two perpendicular momenta of 12 kilogram metres per second and their diagonal sum")
+    ox, oy, k = 80, 235, 14
+    a = 12 * k
+    s.arrow(ox, oy, ox + a, oy, BLUE).arrow(ox, oy, ox, oy - a, GREEN).arrow(ox, oy, ox + a, oy - a, YELLOW)
+    s.line(ox + a, oy, ox + a, oy - a, MUTED, 1.6, "6 6").line(ox, oy - a, ox + a, oy - a, MUTED, 1.6, "6 6")
+    s.text(ox + a / 2, oy + 26, "p_1 = 12", BLUE).text(ox, oy - a - 14, "p_2 = 12", GREEN)
+    s.text(ox + a + 12, oy - a + 4, "p", YELLOW, 20, "start")
+    s.path(f"M{ox+42},{oy} A42,42 0 0 0 {ox+29.7},{oy-29.7}", ORANGE, 2).text(ox + 64, oy - 17, "45°", ORANGE, 16)
+    s.text(386, 288, "units: kg·m/s", MUTED, 14, "end")
+    return s.svg()
+
+
+@fig
+def mom_p_rod():
+    s = S(400, 220, "A light rod one metre long with loads of 1, 2 and 3 kilograms at 0, 0.4 and 1 metre")
+    X = lambda x: 50 + 300 * x
+    s.line(X(0), 80, X(1), 80, TEXT, 5)
+    for x, m, r, c in ((0, "1 kg", 12, BLUE), (.4, "2 kg", 16, GREEN), (1, "3 kg", 20, ORANGE)):
+        s.circle(X(x), 80, r, c).text(X(x), 42, m, c, 16)
+    s.support(X(19 / 30), 84).text(X(19 / 30), 62, "C", YELLOW, 18)
+    s.arrow(X(0), 160, 385, 160, MUTED, 2).text(386, 145, "x, m", MUTED, 14, "end")
+    for x, t in ((0, "0"), (.4, "0.4"), (1, "1.0")):
+        s.line(X(x), 154, X(x), 166, MUTED, 2).text(X(x), 188, t, MUTED, 15)
+    s.line(X(19 / 30), 134, X(19 / 30), 166, YELLOW, 1.6, "4 4").text(X(19 / 30), 207, "x_C = ?", YELLOW, 16)
+    return s.svg()
+
+
+@fig
+def mom_p_hole():
+    s = S(400, 270, "A disc of radius R with a round hole of radius R over 2 touching its edge; the centre of mass shifts away from the hole")
+    cx, cy, R = 200, 135, 110
+    s.circle(cx, cy, R)
+    s.raw(f'<circle cx="{cx + R / 2}" cy="{cy}" r="{R / 2}" fill="{BG}" stroke="{ORANGE}" stroke-width="2"/>')
+    s.line(55, cy, 345, cy, MUTED, 1.4, "6 6").arrow(345, cy, 385, cy, MUTED, 2).text(386, cy + 24, "x", MUTED, 16, "middle", True)
+    s.dot(cx, cy).text(cx - 12, cy + 24, "O", TEXT, 17)
+    s.dot(cx - R / 6, cy, YELLOW, 5).text(cx - R / 6 - 8, cy - 14, "C", YELLOW, 18)
+    s.dot(cx + R / 2, cy, ORANGE, 4).text(cx + R / 2, cy - 14, "hole", ORANGE, 16)
+    s.line(cx, cy, cx, cy - R, MUTED, 1.6).text(cx - 14, cy - 60, "R", MUTED, 17, "middle", True)
+    return s.svg()
+
+
+@fig
+def mom_p_boat():
+    s = S(400, 300, "A man walks from the stern to the bow of a boat; the boat moves back by d while the centre of mass stays in place")
+
+    def boat(x, y, mx):
+        s.path(f"M{x},{y} L{x+210},{y} L{x+185},{y+30} L{x+25},{y+30}z", BLUE, 2, CELL)
+        s.circle(mx, y - 52, 9, ORANGE).line(mx, y - 43, mx, y - 18, ORANGE, 3)
+        s.line(mx, y - 18, mx - 9, y, ORANGE, 3).line(mx, y - 18, mx + 9, y, ORANGE, 3)
+        s.line(20, y + 30, 380, y + 30, MUTED, 1.4, "10 6")
+
+    panel(s, 24, "before")
+    boat(130, 100, 145)
+    panel(s, 170, "after")
+    boat(60, 235, 255)
+    s.line(130, 135, 130, 290, MUTED, 1.4, "4 5").line(60, 270, 60, 290, MUTED, 1.4, "4 5")
+    s.arrow(130, 283, 60, 283, YELLOW).text(142, 289, "d = ?", YELLOW, 16, "start")
+    s.arrow(165, 190, 240, 190, ORANGE).text(150, 195, "walks", ORANGE, 15, "end")
+    return s.svg()
+
+
+@fig
+def mom_p_shell():
+    s = S(440, 260, "A shell bursts at the top of its path: one half falls straight down, the other flies to three times the distance")
+    X = lambda x: 40 + 1.2 * x
+    Y = 215
+    s.ground(15, 425, Y)
+    s.path(f"M{X(0)},{Y} Q{X(50)},50 {X(100)},50", BLUE, 3)
+    s.path(f"M{X(100)},50 Q{X(150)},50 {X(200)},{Y}", MUTED, 2, dash="7 6")
+    s.line(X(100), 50, X(100), Y, GREEN, 2.5, "7 6")
+    s.path(f"M{X(100)},50 Q{X(200)},50 {X(300)},{Y}", ORANGE, 2.5)
+    s.dot(X(100), 50, YELLOW, 7).text(X(100), 30, "burst", YELLOW, 16)
+    s.text(X(100) - 8, 145, "half 1", GREEN, 15, "end").text(X(236), 82, "half 2", ORANGE, 15)
+    s.text(X(160), 195, "C", MUTED, 17)
+    for x, t, c in ((0, "0", MUTED), (100, "100 m", GREEN), (200, "200 m", MUTED), (300, "x = ?", ORANGE)):
+        s.dot(X(x), Y, c, 4).text(X(x), 248, t, c, 15)
+    return s.svg()
+
+
+@fig
+def mom_p_vector():
+    s = S(400, 190, "Momentum of a ball points the same way as its velocity")
+    s.circle(80, 110, 28).text(80, 116, "m", BLUE, 18)
+    s.arrow(115, 90, 245, 90, GREEN).text(258, 96, "v", GREEN, 20, "start", True)
+    s.arrow(115, 130, 345, 130, YELLOW, 4).text(230, 162, "p = mv", YELLOW, 20)
+    return s.svg()
+
+
+@fig
+def mom_p_wall():
+    s = S(400, 250, "A ball hits a wall at 10 metres per second and bounces back with the same speed")
+    s.wall(20, 230, 340, False)
+    panel(s, 30, "before")
+    s.circle(220, 70, 20).arrow(246, 70, 326, 70, BLUE).text(190, 76, "10 m/s", BLUE, 16, "end")
+    panel(s, 130, "after")
+    s.circle(290, 165, 20).arrow(264, 165, 184, 165, GREEN).text(172, 171, "10 m/s", GREEN, 16, "end")
+    s.arrow(150, 222, 290, 222, MUTED, 2).text(302, 228, "x", MUTED, 16, "start", True)
+    return s.svg()
+
+
+@fig
+def mom_p_oblique():
+    s = S(400, 270, "A ball bounces elastically off a floor at 60 degrees to the normal; the change of momentum points up")
+    s.ground(20, 380, 200)
+    s.line(200, 200, 200, 70, MUTED, 1.6, "6 6")
+    dx, dy = 130, 75
+    s.arrow(200 - dx, 200 - dy, 200, 200, BLUE).arrow(200, 200, 200 + dx, 200 - dy, GREEN)
+    s.text(75, 105, "8 m/s", BLUE, 16).text(325, 105, "8 m/s", GREEN, 16)
+    s.path("M200,155 A45,45 0 0 0 161,177.5", ORANGE, 2).text(165, 148, "60°", ORANGE, 16)
+    s.path("M200,155 A45,45 0 0 1 239,177.5", ORANGE, 2).text(236, 148, "60°", ORANGE, 16)
+    s.arrow(200, 68, 200, 22, YELLOW, 4).text(214, 40, "Δp = ?", YELLOW, 18, "start")
+    s.text(200, 250, "normal to the floor: dashed", MUTED, 14)
+    return s.svg()
+
+
+@fig
+def mom_p_graph():
+    s = S(400, 260, "Force against time: 6 newtons for 2 seconds, then falling evenly to zero by 4 seconds")
+    X = lambda t: 65 + 65 * t
+    Y = lambda f: 205 - 24 * f
+    s.path(f"M{X(0)},{Y(0)} L{X(0)},{Y(6)} L{X(2)},{Y(6)} L{X(4)},{Y(0)}z", BLUE, 3, CELL)
+    s.axes(X(0), Y(0), 305, 185, "t, s", "F, N")
+    for t in (2, 4):
+        s.text(X(t), 230, str(t), MUTED, 15)
+    s.line(X(2), Y(6), X(2), Y(0), MUTED, 1.4, "5 5").text(48, Y(6) + 5, "6", MUTED, 15, "end")
+    s.text(X(1), Y(2.5), "12 N·s", YELLOW, 17).text(X(2.65), Y(1.4), "6 N·s", YELLOW, 17)
+    return s.svg()
+
+
+@fig
+def mom_p_bullet():
+    s = S(400, 270, "A 10 gram bullet flies into a cart of 1.99 kilograms at rest and stays in it")
+    panel(s, 26, "before").ground(20, 380, 115)
+    cart(s, 240, 115, 110, "1.99 kg", GREEN)
+    s.dot(75, 84, ORANGE, 6).arrow(88, 84, 178, 84, ORANGE).text(110, 62, "400 m/s", ORANGE, 16)
+    panel(s, 150, "after").ground(20, 380, 245)
+    cart(s, 150, 245, 110, "", GREEN)
+    s.dot(172, 214, ORANGE, 6).text(215, 220, "2 kg", GREEN, 16)
+    s.arrow(205, 170, 290, 170, YELLOW).text(302, 176, "u = ?", YELLOW, 16, "start")
     return s.svg()

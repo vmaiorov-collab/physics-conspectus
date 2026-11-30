@@ -27,7 +27,7 @@ html[data-theme] .wrap th{text-transform:none;letter-spacing:0}
 .wrap th,.wrap td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 .wrap figure.viz{margin:1.4em 0}
 .wrap figure.viz svg{display:block;width:100%;height:auto}
-html[data-theme] .wrap figure.viz svg.fit{min-width:0}
+html[data-theme] .wrap figure.viz svg.fit{min-width:0;max-width:520px;margin:0 auto}
 .wrap .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 </style>
 """

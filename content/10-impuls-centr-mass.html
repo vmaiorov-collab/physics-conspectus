@@ -2,7 +2,7 @@
 title: Momentum and centre of mass
 sub: How to describe the motion of an extended body: a system of particles, internal and external forces, centre of mass and conservation of momentum.
 chips: Momentum; Centre of mass
-cards: System of particles | Internal forces | Centre of mass | Conservation of momentum
+cards: System of particles | Internal forces | Centre of mass | Conservation of momentum | Problems
 -->
 <h2 id="s1">1. The problem</h2>
 <p>The second law $\sum\vec F = m\vec a$ holds for a <strong>point mass</strong> in an inertial reference frame. We do not yet have equations for the motion of an extended body.</p>
@@ -29,6 +29,16 @@ $$x_C = \frac{\sum m_ix_i}{\sum m_i} = \frac{\sum m_i x_i}{M}.$$
 
 <h2 id="s4">4. Conservation of momentum</h2>
 <div class="note"><span class="lbl">Important addition</span><p>The notes announce the topic “Conservation of momentum”, but the derivation stops at the sum $m_i\vec a_i$. Here is the rest:</p></div>
+<h3 id="s4-1">Momentum of a body</h3>
+<p>The <strong>momentum</strong> of a body is its mass times its velocity:</p>
+$$\vec p = m\vec v, \qquad [p] = \text{kg}{\cdot}\text{m/s}.$$
+<p>It is a vector pointing the same way as the velocity. In problems we use its projection $p_x = mv_x$, which is negative for motion against the axis.</p>
+§mom_p_vector§
+<h3 id="s4-2">Impulse of a force</h3>
+<p>Rewrite the second law: $\vec F = m\vec a = m\,\dfrac{\Delta\vec v}{\Delta t}$, where $\vec F$ is the sum of all forces. For a constant force and mass</p>
+<div class="note"><span class="lbl">Impulse–momentum theorem</span>$$\vec F\,\Delta t = \Delta\vec p = m\vec v_2 - m\vec v_1$$</div>
+<p>$\vec F\Delta t$ is the <strong>impulse of the force</strong>, measured in N·s (the same as kg·m/s). The longer the stopping time, the smaller the force needed for the same change of momentum: this is why airbags and soft mats work. If the force varies, the impulse $J_x$ is the area under the graph of $F_x(t)$.</p>
+<h3 id="s4-3">The law for a system</h3>
 <p>The momentum of the system is $\vec p = \sum m_i\vec v_i$. Since $\vec a_i = d\vec v_i/dt$,</p>
 $$\frac{d\vec p}{dt} = \sum\vec F^{\,\text{ext}}.$$
 <p>If there are no external forces or their sum is zero, then $\vec p = \text{const}$: <strong>conservation of momentum</strong>. It explains the experiment with the carts: starting from rest, $m_1v_1 = m_2v_2$.</p>
@@ -36,3 +46,91 @@ $$\frac{d\vec p}{dt} = \sum\vec F^{\,\text{ext}}.$$
 <p>Differentiating the definition of the centre of mass twice, we get</p>
 $$M\vec a_C = \sum\vec F^{\,\text{ext}}:$$
 <p>the centre of mass moves like a point of mass $M$ with all the external forces applied to it.</p>
+
+<h2 id="s5">5. Problems with solutions</h2>
+<div class="note"><span class="lbl">Important addition</span><p>These problems are not from the notebook: they are added to practise the topic. In all of them friction and air or water resistance are neglected.</p></div>
+<p><strong>Plan for a momentum problem.</strong> Choose the system; check that the external forces along the chosen axis cancel; write the momentum “before” and “after” as projections, with signs; equate them.</p>
+
+<h3 id="s5-1">5.1. Carts pushing apart</h3>
+<p>Two carts of $2$ kg and $3$ kg are at rest. A compressed spring pushes them apart, and the lighter one moves off at $3$ m/s. Find the speed $u$ of the heavier one.</p>
+§mom_p_carts§
+<p><strong>Solution.</strong> The spring force is internal. Gravity and the normal forces cancel, so the horizontal momentum is conserved. It was zero:</p>
+$$\begin{gathered} 0 = -2\cdot3 + 3u \\[2mm] \Rightarrow\; u = 2\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $2$ m/s, opposite to the lighter cart. The speeds are inversely proportional to the masses.</p>
+
+<h3 id="s5-2">5.2. Carts that stick together</h3>
+<p>A $3$ kg cart moving at $4$ m/s hits a $1$ kg cart at rest, and they couple. Find their common speed.</p>
+§mom_p_stick§
+<p><strong>Solution.</strong></p>
+$$\begin{gathered} 3\cdot4 + 1\cdot0 = (3+1)\,u \\[2mm] \Rightarrow\; u = 3\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $3$ m/s, in the direction of the first cart.</p>
+
+<h3 id="s5-3">5.3. Head-on collision</h3>
+<p>Carts of $2$ kg and $4$ kg move towards each other, each at $3$ m/s, and stick together. Where and how fast do they move afterwards?</p>
+§mom_p_head_on§
+<p><strong>Solution.</strong> The $x$ axis points to the right, so the velocity of the second cart has a negative projection:</p>
+$$\begin{gathered} 2\cdot3 + 4\cdot(-3) = 6\,u_x \\[2mm] \Rightarrow\; u_x = -1\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $1$ m/s to the left, the way the heavier cart was moving.</p>
+
+<h3 id="s5-4">5.4. Collision at a right angle</h3>
+<p>On smooth ice a $2$ kg puck sliding east at $6$ m/s and a $3$ kg puck sliding north at $4$ m/s collide and stick together. Find the velocity after the collision.</p>
+<p><strong>Solution.</strong> Momentum is a vector: $\vec p = \vec p_1 + \vec p_2$, where $p_1 = 2\cdot6 = 12$ and $p_2 = 3\cdot4 = 12$ (in kg·m/s).</p>
+§mom_p_angle§
+$$\begin{gathered} p = \sqrt{12^2+12^2} \\[2mm] p = 12\sqrt2\ \text{kg}{\cdot}\text{m/s} \\[2mm] u = \frac{p}{m_1+m_2} \\[2mm] u = \frac{12\sqrt2}{5} \approx 3.4\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> about $3.4$ m/s towards the north-east, at $45^\circ$ to each of the initial directions.</p>
+
+<h3 id="s5-5">5.5. Loads on a light rod</h3>
+<p>Loads of $1$, $2$ and $3$ kg are fixed on a light rod at $x = 0$, $0.4$ and $1.0$ m. Where should the rod be supported so that it balances?</p>
+§mom_p_rod§
+<p><strong>Solution.</strong> The support must be under the centre of mass:</p>
+$$\begin{gathered} x_C = \frac{1\cdot0 + 2\cdot0.4 + 3\cdot1.0}{1+2+3} \\[2mm] x_C = \frac{3.8}{6} \approx 0.63\ \text{m}. \end{gathered}$$
+<p><strong>Answer:</strong> about $0.63$ m from the $1$ kg load, closer to the heavy end.</p>
+
+<h3 id="s5-6">5.6. A disc with a hole</h3>
+<p>A round hole of radius $R/2$, touching the edge, is cut out of a uniform disc of radius $R$. Where is the centre of mass of the remaining part?</p>
+§mom_p_hole§
+<p><strong>Solution.</strong> Put the cut-out piece back: together with the remainder it makes the whole disc, whose centre of mass is at $O$. Mass is proportional to area, so the piece has mass $M/4$ and its centre is at $x = R/2$; the remainder has mass $3M/4$.</p>
+$$\begin{gathered} \frac{3M}{4}\,x_C + \frac{M}{4}\cdot\frac R2 = M\cdot 0 \\[2mm] \Rightarrow\; x_C = -\frac R6. \end{gathered}$$
+<p><strong>Answer:</strong> $R/6$ from $O$, on the side opposite the hole.</p>
+
+<h3 id="s5-7">5.7. A man in a boat</h3>
+<p>A man of mass $60$ kg walks from the stern to the bow of a $120$ kg boat, $3$ m long, which is at rest on still water. How far does the boat move?</p>
+§mom_p_boat§
+<p><strong>Solution.</strong> There are no horizontal external forces and the system was at rest, so its centre of mass does not move: $\sum m_i\,\Delta x_i = 0$. The boat moves back by $d$, and the man moves forward by $3 - d$ relative to the shore:</p>
+$$\begin{gathered} 60\,(3-d) - 120\,d = 0 \\[2mm] \Rightarrow\; d = 1\ \text{m}. \end{gathered}$$
+<p><strong>Answer:</strong> $1$ m, opposite to the man's walk.</p>
+
+<h3 id="s5-8">5.8. A shell that bursts in flight</h3>
+<p>At the highest point of its path, $100$ m horizontally from the gun, a shell bursts into two equal halves. The first loses all its speed and falls straight down. How far from the gun does the second land? The ground is level.</p>
+§mom_p_shell§
+<p><strong>Solution.</strong> The forces of the burst are internal, so the centre of mass $C$ keeps to the old parabola and would land $200$ m from the gun. Just after the burst neither half has a vertical velocity, so they land at the same time, and until then</p>
+$$\begin{gathered} x_C = \frac{x_1 + x_2}{2} \\[2mm] \Rightarrow\; 200 = \frac{100 + x_2}{2} \\[2mm] \Rightarrow\; x_2 = 300\ \text{m}. \end{gathered}$$
+<p><strong>Answer:</strong> $300$ m.</p>
+
+<h3 id="s5-9">5.9. A ball and a wall</h3>
+<p>A $0.2$ kg ball hits a wall head-on at $10$ m/s and bounces back at the same speed. The contact lasts $0.05$ s. Find the average force exerted on the ball.</p>
+§mom_p_wall§
+<p><strong>Solution.</strong> The $x$ axis points towards the wall. The velocity changes sign:</p>
+$$\begin{gathered} \Delta p_x = 0.2\cdot(-10) - 0.2\cdot10 \\[2mm] \Delta p_x = -4\ \text{kg}{\cdot}\text{m/s} \\[2mm] F_x = \frac{\Delta p_x}{\Delta t} = \frac{-4}{0.05} = -80\ \text{N}. \end{gathered}$$
+<p><strong>Answer:</strong> $80$ N, away from the wall. The change is $4$, not zero: momentum is a vector.</p>
+
+<h3 id="s5-10">5.10. An oblique bounce</h3>
+<p>A $0.5$ kg ball moving at $8$ m/s hits a smooth floor at $60^\circ$ to the normal and bounces off at the same speed and angle. Find the change of its momentum.</p>
+§mom_p_oblique§
+<p><strong>Solution.</strong> The projection along the floor does not change. The projection on the normal (upwards) changes from $-mv\cos60^\circ$ to $+mv\cos60^\circ$:</p>
+$$\begin{gathered} \Delta p = 2mv\cos60^\circ \\[2mm] \Delta p = 2\cdot0.5\cdot8\cdot\tfrac12 \\[2mm] \Delta p = 4\ \text{kg}{\cdot}\text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $4$ kg·m/s, straight up from the floor.</p>
+
+<h3 id="s5-11">5.11. A force that changes with time</h3>
+<p>A $2$ kg body is at rest. A force in a fixed direction acts on it as shown in the graph; there are no other horizontal forces. Find the final speed.</p>
+§mom_p_graph§
+<p><strong>Solution.</strong> The impulse is the area under the graph, a rectangle plus a triangle:</p>
+$$\begin{gathered} J = 6\cdot2 + \tfrac12\cdot6\cdot2 = 18\ \text{N}{\cdot}\text{s} \\[2mm] v = \frac{J}{m} = \frac{18}{2} = 9\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $9$ m/s.</p>
+
+<h3 id="s5-12">5.12. A bullet and a cart</h3>
+<p>A $10$ g bullet flying horizontally at $400$ m/s gets stuck in a $1.99$ kg cart at rest. Find the speed of the cart with the bullet.</p>
+§mom_p_bullet§
+<p><strong>Solution.</strong> The impact is internal to the system, so the horizontal momentum is conserved:</p>
+$$\begin{gathered} 0.01\cdot400 = (1.99 + 0.01)\,u \\[2mm] \Rightarrow\; u = 2\ \text{m/s}. \end{gathered}$$
+<p><strong>Answer:</strong> $2$ m/s.</p>
