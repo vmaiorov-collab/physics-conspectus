@@ -778,7 +778,7 @@ html[data-theme] .wrap figure.viz svg.fit{min-width:0;max-width:520px;margin:0 a
 
 <nav class="toc">
   <h2>Contents</h2>
-  <ol><li><a href="#s1">Where friction comes from</a></li><li><a href="#s2">Static and kinetic friction</a></li><li><a href="#s3">Direction</a></li><li><a href="#s4">Rolling friction</a></li><li><a href="#s5">Viscous friction</a></li></ol>
+  <ol><li><a href="#s1">Where friction comes from</a></li><li><a href="#s2">Static and kinetic friction</a></li><li><a href="#s3">Direction</a></li><li><a href="#s4">Rolling friction</a></li><li><a href="#s5">Viscous friction</a></li><li><a href="#s6">Worked example: does the block move?</a></li></ol>
 </nav>
 <h2 id="s1">1. Where friction comes from</h2>
 <p>Perfectly smooth surfaces do not exist: there is a gap between bodies, and they touch only at bumps that catch on each other.</p>
@@ -812,6 +812,15 @@ $$F_\text{roll} = k\,\frac{N}{R},$$
 <tr><td>high speeds</td><td>$F \sim v^2$</td></tr></table>
 <p>The drag also grows with the cross-sectional area: $F\sim A$.</p>
 <figure class="viz"><svg viewBox="0 0 720 250" role="img" aria-label="Viscous friction: the body pushes the medium aside; force goes as speed or speed squared" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif"><rect width="720" height="250" rx="12" fill="#141a24"/><path d="M30,50 C110,50 130,28 180,28 C230,28 250,50 330,50" fill="none" fill-opacity="1" stroke="#9aa4b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M30,90 C110,90 130,60 180,60 C230,60 250,90 330,90" fill="none" fill-opacity="1" stroke="#9aa4b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M30,150 C110,150 130,180 180,180 C230,180 250,150 330,150" fill="none" fill-opacity="1" stroke="#9aa4b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M30,190 C110,190 130,212 180,212 C230,212 250,190 330,190" fill="none" fill-opacity="1" stroke="#9aa4b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="180.0" cy="120.0" r="30" fill="#9aa4b2" fill-opacity="0.16" stroke="#ff8c1a" stroke-width="2"/><line x1="180.0" y1="120.0" x2="254.0" y2="120.0" stroke="#83c167" stroke-width="3" stroke-linecap="round"/><path d="M265.0,120.0 L254.0,125.5 L254.0,114.5z" class="solid" fill="#83c167"/><line x1="150.0" y1="120.0" x2="86.0" y2="120.0" stroke="#fc6255" stroke-width="3" stroke-linecap="round"/><path d="M75.0,120.0 L86.0,114.5 L86.0,125.5z" class="solid" fill="#fc6255"/><text x="262.0" y="108.0" fill="#83c167" font-size="18" text-anchor="middle">v</text><text x="90.0" y="108.0" fill="#fc6255" font-size="18" text-anchor="middle">F</text><line x1="430.0" y1="210.0" x2="659.0" y2="210.0" stroke="#9aa4b2" stroke-width="2" stroke-linecap="round"/><path d="M670.0,210.0 L659.0,215.5 L659.0,204.5z" class="solid" fill="#9aa4b2"/><line x1="430.0" y1="210.0" x2="430.0" y2="46.0" stroke="#9aa4b2" stroke-width="2" stroke-linecap="round"/><path d="M430.0,35.0 L435.5,46.0 L424.5,46.0z" class="solid" fill="#9aa4b2"/><text x="674.0" y="230.0" fill="#9aa4b2" font-size="16" text-anchor="middle" font-style="italic">v</text><text x="420.0" y="41.0" fill="#9aa4b2" font-size="16" text-anchor="end" font-style="italic">F</text><line x1="430.0" y1="210.0" x2="530.0" y2="175.0" stroke="#58c4dd" stroke-width="3" stroke-linecap="round"/><path d="M530,175 Q600,140 640,50" fill="none" fill-opacity="1" stroke="#ffff00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="500.0" y="165.0" fill="#58c4dd" font-size="17" text-anchor="start">∼ v</text><text x="580.0" y="70.0" fill="#ffff00" font-size="17" text-anchor="middle">∼ v²</text></svg></figure>
+
+<h2 id="s6">6. Worked example: does the block move?</h2>
+<div class="note"><span class="lbl">Added for the mid-term</span><p>A block of mass $m = 4.0$ kg lies on a horizontal table, $\mu = 0.50$; take the maximum static friction equal to the sliding friction. A horizontal force $F$ is applied.</p></div>
+<p>The normal force balances gravity: $N = mg = 40$ N. The largest possible static friction is $F_\text{max} = \mu N = 0.50\cdot40 = 20$ N.</p>
+<table><tr><th>Pull $F$</th><th>What happens</th><th>Friction</th><th>Resultant</th></tr>
+<tr><td>$8$ N</td><td>$8 \lt 20$: the block stays at rest</td><td>$8$ N, against $F$ (not $\mu N$!)</td><td>$0$</td></tr>
+<tr><td>$20$ N</td><td>on the verge of slipping</td><td>$20$ N</td><td>$0$</td></tr>
+<tr><td>$26$ N</td><td>$26 \gt 20$: the block slides</td><td>$\mu N = 20$ N, against the velocity</td><td>$6$ N along $F$, $a = 6/4 = 1.5$ m/s²</td></tr></table>
+<p><strong>Constant speed.</strong> If a body is pulled at constant speed, its acceleration is zero, so the friction force equals the pull. Example: a 30 kg box is pulled at constant speed with $90$ N, so $F_\text{fr} = 90$ N and $\mu = \dfrac{F_\text{fr}}{mg} = \dfrac{90}{300} = 0.30$.</p>
 
 
 <footer>

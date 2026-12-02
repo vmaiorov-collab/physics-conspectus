@@ -1,0 +1,68 @@
+<!--
+title: Free fall and vertical throw
+sub: Motion under gravity alone: the acceleration g, choosing an axis, the equations y(t) and v_y(t), the highest point, the time of flight, graphs and a throw from a height.
+chips: Free fall; Theory + problems
+cards: Acceleration g | y(t) and v_y(t) | Highest point | Throw from a height
+-->
+<div class="note"><span class="lbl">New topic</span><p>This topic is not in the class notes. It was added to help with the mid-term exam: the question about a ball thrown vertically upwards is based on it. It uses the formulas of topic 3 (uniformly accelerated motion).</p></div>
+
+<h2 id="s1">1. Free fall</h2>
+<p><strong>Free fall</strong> is motion under gravity alone (air resistance is neglected). At one place all bodies fall with the same acceleration $\vec g$, directed vertically down:</p>
+$$g \approx 9.8\ \text{m/s}^2, \qquad \text{in problems usually } g = 10\ \text{m/s}^2.$$
+<p>This is uniformly accelerated motion, so all formulas of topic 3 apply with $a = g$. A ball thrown upwards is in free fall too: from the moment it leaves the hand, only gravity acts on it, on the way up as well as on the way down.</p>
+<div class="warn"><span class="lbl">Common mistake</span><p>At the highest point the velocity is zero, but the acceleration is <strong>not</strong>: it is still $g$ downwards. If the acceleration were zero there as well, the ball would stay hanging in the air.</p></div>
+
+<h2 id="s2">2. Axis and equations</h2>
+<p>Take the $y$ axis vertically <strong>up</strong>, $y = 0$ at the point of throwing and $t = 0$ at the moment of throwing. Then the initial velocity has $v_{0y} = +v_0$, and the acceleration has $a_y = -g$ (it points against the axis).</p>
+§ff_axis§
+<p>Substituting into $x(t) = x_0 + v_{0x}t + \dfrac{a_xt^2}{2}$ and $v_x = v_{0x} + a_xt$ from topic 3:</p>
+<div class="note"><span class="lbl">Important</span>$$y(t) = v_0t - \frac{gt^2}{2}, \qquad v_y(t) = v_0 - gt.$$</div>
+<ul>
+<li>$v_y \gt 0$: the ball moves up; $v_y \lt 0$: it moves down.</li>
+<li>$y \gt 0$: the ball is above the point of throwing; $y \lt 0$: below it.</li>
+<li>The time-free formula becomes $v_y^2 - v_0^2 = -2gy$.</li>
+</ul>
+<p>You may take the axis downwards instead; then all the signs change. Either choice is correct, but state it in your solution: the axis and its positive direction must be written next to the equations.</p>
+
+<h2 id="s3">3. The highest point</h2>
+<p>At the top the ball stops for an instant: $v_y = 0$. From $v_0 - gt = 0$:</p>
+$$t_\text{up} = \frac{v_0}{g}, \qquad h_\text{max} = y(t_\text{up}) = v_0\cdot\frac{v_0}{g} - \frac g2\cdot\frac{v_0^2}{g^2} = \frac{v_0^2}{2g}.$$
+<p>The same height comes faster from the time-free formula: $0 - v_0^2 = -2g\,h_\text{max}$.</p>
+
+<h2 id="s4">4. Back to the ground and symmetry</h2>
+<p>The ball is back at the point of throwing when $y = 0$:</p>
+$$v_0t - \frac{gt^2}{2} = t\Big(v_0 - \frac{gt}{2}\Big) = 0 \;\Rightarrow\; t = 0 \ \text{(the throw) or}\ t_\text{flight} = \frac{2v_0}{g} = 2t_\text{up}.$$
+<p>At that moment $v_y = v_0 - g\cdot\dfrac{2v_0}{g} = -v_0$: the same speed as at the start, directed down.</p>
+<div class="note"><span class="lbl">Symmetry</span><p>The way up takes as long as the way down. At any height the ball has the same speed going up and coming down; only the direction of the velocity is opposite.</p></div>
+
+<h2 id="s5">5. Graphs</h2>
+§ff_graphs§
+<ul>
+<li>$y(t)$ is a parabola with its branches down; its vertex is the highest point, at $t_\text{up}$.</li>
+<li>$v_y(t)$ is a straight line with slope $-g$. It crosses zero at $t_\text{up}$, the same moment as the vertex of $y(t)$.</li>
+<li>The area under $v_y(t)$ from $0$ to $t_\text{up}$ is $h_\text{max}$. Over the whole flight the areas above and below the axis cancel: the displacement is zero, while the distance travelled is $2h_\text{max}$.</li>
+</ul>
+
+<h2 id="s6">6. Worked example</h2>
+<p>A ball is thrown vertically upwards from the ground at $v_0 = 15$ m/s. Take $g = 10$ m/s² and the $y$ axis vertically up, $y = 0$ at the ground.</p>
+<p><strong>(a) Equations.</strong> $y(t) = 15t - 5t^2$ (m), $v_y(t) = 15 - 10t$ (m/s).</p>
+<p><strong>(b) Highest point.</strong> $t_\text{up} = 15/10 = 1.5$ s, $h_\text{max} = \dfrac{15^2}{2\cdot10} = 11.25 \approx 11$ m.</p>
+<p><strong>(c) At $t = 2.0$ s.</strong> $y = 15\cdot2 - 5\cdot4 = 10$ m, $v_y = 15 - 20 = -5$ m/s. The minus sign means the ball is moving <strong>down</strong>: it has already passed the top.</p>
+<p><strong>(d) Landing.</strong> $t_\text{flight} = 2\cdot1.5 = 3.0$ s, $v_y = 15 - 30 = -15$ m/s, that is 15 m/s downwards.</p>
+<p><strong>(e) When is the ball 10 m high?</strong> $15t - 5t^2 = 10 \Rightarrow t^2 - 3t + 2 = 0 \Rightarrow t = 1.0$ s or $t = 2.0$ s. Both answers are physical: once on the way up and once on the way down.</p>
+
+<h2 id="s7">7. A throw from a height</h2>
+<p>A stone is thrown vertically upwards at $10$ m/s from the edge of a cliff $15$ m high. When does it hit the ground below, and how fast?</p>
+§ff_cliff§
+<p>Axis up, $y = 0$ at the point of throwing; the ground is at $y = -15$ m:</p>
+$$-15 = 10t - 5t^2 \;\Rightarrow\; t^2 - 2t - 3 = 0 \;\Rightarrow\; t = 3.0\ \text{s}$$
+<p>(the second root, $t = -1$ s, is before the throw and is rejected). Then $v_y = 10 - 10\cdot3 = -20$ m/s, so 20 m/s downwards.</p>
+<p>Check with the time-free formula: $v_y^2 = v_0^2 - 2gy = 100 - 2\cdot10\cdot(-15) = 400$, $|v_y| = 20$ m/s.</p>
+<div class="note"><span class="lbl">Dropped from rest</span><p>With $v_0 = 0$ and the axis down: $h = \dfrac{gt^2}{2}$, so $t = \sqrt{\dfrac{2h}{g}}$ and $v = \sqrt{2gh}$. From $20$ m: $t = 2$ s, $v = 20$ m/s.</p></div>
+
+<h2 id="s8">8. Practice</h2>
+<p><strong>1.</strong> A ball is thrown up at $25$ m/s. Find the maximum height and the time until it comes back.</p>
+<p><strong>2.</strong> A ball is thrown up at $12$ m/s. Find its position and velocity after $2.0$ s. Is it going up or down?</p>
+<p><strong>3.</strong> With what speed must a ball be thrown up to stay in the air for $6.0$ s? How high does it rise?</p>
+<p><strong>4.</strong> A stone is dropped from a height of $45$ m. How long does it fall, and how fast does it hit the ground?</p>
+<div class="note"><span class="lbl">Answers</span><p>1) $h_\text{max} = 31.25 \approx 31$ m, $t = 5.0$ s.<br>2) $y = 24 - 20 = 4.0$ m, $v_y = 12 - 20 = -8.0$ m/s: going down.<br>3) $t_\text{up} = 3.0$ s, so $v_0 = 30$ m/s and $h_\text{max} = 45$ m.<br>4) $t = 3.0$ s, $v = 30$ m/s.</p></div>

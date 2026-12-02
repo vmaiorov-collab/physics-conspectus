@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from figures import F  # noqa: E402
 import figures2  # noqa: E402,F401
+import figures3  # noqa: E402,F401
 
 SITE = "Physics notes"
 HEAD = (ROOT / "template/head.html").read_text()
@@ -116,7 +117,7 @@ def index(lessons):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{SITE}: mechanics</title>
-<meta name="description" content="Mechanics notes with formulas, drawings and solved problems: vectors, kinematics, Newton's laws, pulleys, Hooke's law, friction, statics, momentum.">
+<meta name="description" content="Mechanics notes with formulas, drawings and solved problems: vectors, kinematics, Newton's laws, pulleys, Hooke's law, friction, statics, momentum, measurements, free fall.">
 <link rel="icon" type="image/png" href="favicon.png">
 <script>(function(){{try{{var t=localStorage.getItem("conspectusTheme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}}catch(e){{document.documentElement.setAttribute("data-theme","light")}}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

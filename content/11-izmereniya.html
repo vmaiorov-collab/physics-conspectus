@@ -1,0 +1,92 @@
+<!--
+title: Measurements and significant figures
+sub: How precise a measured value is, significant figures, rounding, standard form, significant figures in calculations and unit conversions.
+chips: Measurements; Theory + practice
+cards: Significant figures | Rounding | Standard form | Units
+-->
+<div class="note"><span class="lbl">New topic</span><p>This topic is not in the class notes. It was added to help with the mid-term exam: the questions on significant figures, rounding and units are based on it.</p></div>
+
+<h2 id="s1">1. Every measurement has limited precision</h2>
+<p>On a ruler with millimetre marks you can read whole millimetres and estimate about a tenth of a division more. In the reading $4.36$ cm the digits 4 and 3 are certain and the 6 is estimated. The digits that carry information about the measured value are called <strong>significant figures</strong> (s.f.).</p>
+§meas_ruler§
+<div class="note"><span class="lbl">Precision is in the digits</span><p>$2.3$ g and $2.300$ g are different results. Writing $2.300$ g says that the mass is known to a thousandth of a gram. If the balance showed $2.3$ g, the two extra zeros were never measured: they make the result look more precise than it is. Write exactly as many digits as the instrument gives.</p></div>
+
+<h2 id="s2">2. Counting significant figures</h2>
+<ul>
+<li>All non-zero digits are significant: $274$ has 3 s.f.</li>
+<li>Zeros <strong>between</strong> non-zero digits are significant: $1.065$ has 4 s.f.</li>
+<li><strong>Leading</strong> zeros are not significant. They only show where the decimal point is: $0.0072$ has 2 s.f.</li>
+<li><strong>Trailing</strong> zeros after the decimal point are significant: $3.10$ has 3 s.f., $0.0500$ has 3 s.f.</li>
+<li>Trailing zeros in a whole number without a decimal point are ambiguous: $5080$ may have 3 or 4 s.f. Standard form removes the doubt (section 4).</li>
+</ul>
+§meas_digits§
+<table><tr><th>Value</th><th>s.f.</th><th>Why</th></tr>
+<tr><td>$0.0307$ m</td><td>3</td><td>leading zeros do not count; the zero between 3 and 7 does</td></tr>
+<tr><td>$12.00$ s</td><td>4</td><td>trailing zeros after the point count</td></tr>
+<tr><td>$0.000040$ kg</td><td>2</td><td>4 and the zero after it</td></tr>
+<tr><td>$900.1$ N</td><td>4</td><td>both zeros are between non-zero digits</td></tr>
+<tr><td>$6.02\cdot10^{23}$</td><td>3</td><td>in standard form count only the digits of the number before $10^n$</td></tr>
+<tr><td>$1500$ m</td><td>2, 3 or 4</td><td>ambiguous; write $1.5\cdot10^3$, $1.50\cdot10^3$ or $1.500\cdot10^3$</td></tr></table>
+
+<h2 id="s3">3. Rounding</h2>
+<p>To round to $n$ significant figures, find the $n$-th significant digit and look at the <strong>next</strong> digit:</p>
+<ul>
+<li>0, 1, 2, 3 or 4: keep the $n$-th digit;</li>
+<li>5, 6, 7, 8 or 9: increase the $n$-th digit by one (this may carry into the digits before it).</li>
+</ul>
+<p>Digits after the decimal point are dropped. In a whole number the dropped digits become zeros, which only hold the place; it is better to switch to standard form then.</p>
+<table><tr><th>Value</th><th>Round to</th><th>Result</th></tr>
+<tr><td>$3.14159$</td><td>3 s.f.</td><td>$3.14$</td></tr>
+<tr><td>$0.006284$</td><td>2 s.f.</td><td>$0.0063$</td></tr>
+<tr><td>$48\,650$</td><td>2 s.f.</td><td>$49\,000 = 4.9\cdot10^4$</td></tr>
+<tr><td>$0.00498$</td><td>2 s.f.</td><td>$0.0050$: the carry turns 49 into 50, and this zero must be kept, it is significant</td></tr>
+<tr><td>$19.97$</td><td>3 s.f.</td><td>$20.0$: again the carry; $20$ would have only 1 or 2 s.f.</td></tr></table>
+<div class="warn"><span class="lbl">Round once</span><p>Round the original number in one step. $7.2649$ to 3 s.f. is $7.26$, because the fourth digit is 4. Rounding in steps, $7.2649 \to 7.265 \to 7.27$, gives a wrong answer.</p></div>
+§meas_round§
+
+<h2 id="s4">4. Standard form</h2>
+<p>A number in standard form is written as</p>
+$$a\cdot10^n, \qquad 1 \le a \lt 10,\quad n \text{ is a whole number}.$$
+<p>Move the decimal point until exactly one non-zero digit stands before it. $n$ is the number of places you moved: positive if the point moved to the left (big numbers), negative if it moved to the right (small numbers). All digits of $a$ are significant.</p>
+<table><tr><th>Ordinary form</th><th>Standard form</th></tr>
+<tr><td>$384\,000\,000$ m (to the Moon, 3 s.f.)</td><td>$3.84\cdot10^8$ m</td></tr>
+<tr><td>$0.00052$ s</td><td>$5.2\cdot10^{-4}$ s</td></tr>
+<tr><td>$5080$ m with 3 s.f.</td><td>$5.08\cdot10^3$ m</td></tr>
+<tr><td>$5080$ m with 4 s.f.</td><td>$5.080\cdot10^3$ m</td></tr></table>
+
+<h2 id="s5">5. Significant figures in calculations</h2>
+<div class="note"><span class="lbl">Multiplying and dividing</span><p>The answer has as many significant figures as the <strong>least precise</strong> value used.</p></div>
+<p><strong>Example.</strong> A table top measures $a = 1.25$ m and $b = 0.62$ m. The calculator gives $A = ab = 0.775$ m². The side $b$ has only 2 s.f., so the answer is $A \approx 0.78$ m².</p>
+<p>Why not 0.775? $b = 0.62$ m means $b$ lies somewhere between $0.615$ and $0.625$ m (and $a$ between $1.245$ and $1.255$ m):</p>
+<table><tr><th></th><th>$a$, m</th><th>$b$, m</th><th>$A$, m²</th></tr>
+<tr><td>smallest</td><td>1.245</td><td>0.615</td><td>0.766</td></tr>
+<tr><td>largest</td><td>1.255</td><td>0.625</td><td>0.784</td></tr></table>
+<p>Already the second decimal of the area is uncertain, so a third one would mean nothing.</p>
+<p><strong>Example.</strong> A runner covers $125$ m in $9.8$ s: $v = 125/9.8 = 12.755\ldots$ m/s. The time has 2 s.f., so $v \approx 13$ m/s.</p>
+<div class="note"><span class="lbl">Adding and subtracting</span><p>Here the number of <em>decimal places</em> matters: keep as many as the value with the fewest. $12.6\ \text{m} + 0.43\ \text{m} = 13.03\ \text{m} \approx 13.0$ m.</p></div>
+<div class="warn"><span class="lbl">Two common mistakes</span><p>1) Rounding in the middle of a calculation. Keep all digits in the calculator and round only the final answer.<br>2) Counting exact numbers. Numbers that come from counting or from a formula (500 sheets, the 2 in $2T$, the $\tfrac12$ in $\tfrac{at^2}{2}$) are exact and do not limit the significant figures.</p></div>
+
+<h2 id="s6">6. Units and conversions</h2>
+<table><tr><th>Prefix</th><th>Factor</th><th>Example</th></tr>
+<tr><td>k (kilo)</td><td>$10^3$</td><td>$1$ km $= 1000$ m</td></tr>
+<tr><td>c (centi)</td><td>$10^{-2}$</td><td>$1$ cm $= 0.01$ m</td></tr>
+<tr><td>m (milli)</td><td>$10^{-3}$</td><td>$1$ mm $= 0.001$ m, $1$ g $= 0.001$ kg</td></tr>
+<tr><td>μ (micro)</td><td>$10^{-6}$</td><td>$1$ μm $= 10^{-6}$ m</td></tr></table>
+<p><strong>Speed.</strong> $1\ \dfrac{\text{km}}{\text{h}} = \dfrac{1000\ \text{m}}{3600\ \text{s}} = \dfrac{1}{3.6}\ \dfrac{\text{m}}{\text{s}}$. So divide by 3.6 to go from km/h to m/s and multiply by 3.6 to go back:</p>
+$$54\ \text{km/h} = \frac{54}{3.6}\ \text{m/s} = 15\ \text{m/s}, \qquad 90\ \text{km/h} = 25\ \text{m/s}.$$
+<p><strong>Areas and volumes.</strong> The prefix is squared or cubed together with the unit: $1$ m $= 100$ cm, so $1$ m² $= 100^2$ cm² $= 10^4$ cm² and $1$ m³ $= 10^6$ cm³.</p>
+<table><tr><th>Conversion</th><th>Factor</th></tr>
+<tr><td>cm² → m²</td><td>$1\ \text{cm}^2 = 10^{-4}\ \text{m}^2$</td></tr>
+<tr><td>mm² → m²</td><td>$1\ \text{mm}^2 = 10^{-6}\ \text{m}^2$</td></tr>
+<tr><td>cm³ → m³</td><td>$1\ \text{cm}^3 = 10^{-6}\ \text{m}^3$</td></tr>
+<tr><td>litres → m³</td><td>$1\ \text{L} = 10^{-3}\ \text{m}^3$</td></tr>
+<tr><td>g/cm³ → kg/m³</td><td>$1\ \text{g/cm}^3 = 1000\ \text{kg/m}^3$</td></tr>
+<tr><td>g/m² → kg/m²</td><td>$1\ \text{g/m}^2 = 10^{-3}\ \text{kg/m}^2$</td></tr></table>
+
+<h2 id="s7">7. Practice</h2>
+<p><strong>1.</strong> How many significant figures: $0.0809$ kg, $40.0$ s, $7.10\cdot10^{-3}$ m, $2005$ N?</p>
+<p><strong>2.</strong> Round $9.8765$ to 2 s.f., $0.0004449$ to 2 s.f., and $6\,371\,000$ to 3 s.f. in standard form.</p>
+<p><strong>3.</strong> A cyclist rides $3.6$ km in $12$ min. Find the speed in m/s with a sensible number of significant figures.</p>
+<p><strong>4.</strong> A tape measure shows the length of a desk as $1.4$ m. A student writes $1.40000$ m. What is wrong?</p>
+<p><strong>5.</strong> Convert $108$ km/h to m/s, $2.5$ g/cm³ to kg/m³, and $35$ cm² to m².</p>
+<div class="note"><span class="lbl">Answers</span><p>1) 3, 3, 3, 4.<br>2) $9.9$; $0.00044$; $6.37\cdot10^6$.<br>3) $v = 3600\ \text{m} / 720\ \text{s} = 5.0$ m/s (2 s.f., like both data).<br>4) The zeros claim a precision of $10^{-5}$ m $= 10$ μm, which the tape measure cannot give.<br>5) $30$ m/s; $2500$ kg/m³; $3.5\cdot10^{-3}$ m².</p></div>
